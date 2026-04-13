@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout/Layout";
 import { Send, Upload, AlertCircle, CheckCircle } from "lucide-react";
 import { reportTypes, schools } from "../data/mockData";
 
 export default function LaporanAnak() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     school: "",
     reportType: "",
@@ -17,11 +19,11 @@ export default function LaporanAnak() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const newErrors = {};
-    if (!formData.school) newErrors.school = "Sekolah wajib diisi";
+    if (!formData.school) newErrors.school = t("laporanAnak.errorSekolah");
     if (!formData.reportType)
-      newErrors.reportType = "Jenis kejadian wajib dipilih";
+      newErrors.reportType = t("laporanAnak.errorJenis");
     if (!formData.description || formData.description.length < 10) {
-      newErrors.description = "Deskripsi minimal 10 karakter";
+      newErrors.description = t("laporanAnak.errorDeskripsi");
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -51,17 +53,16 @@ export default function LaporanAnak() {
               <CheckCircle className="w-10 h-10 text-green-400" />
             </div>
             <h2 className="text-xl font-semibold text-white mb-2">
-              Laporan Terkirim!
+              {t("laporanAnak.successTitle")}
             </h2>
             <p className="text-white/70">
-              Terima kasih telah berani bersuara. Laporanmu akan segera diproses
-              oleh Dinas PPA Medan.
+              {t("laporanAnak.successMsg")}
             </p>
             <button
               onClick={() => setIsSubmitted(false)}
               className="mt-4 text-green-400 hover:text-green-300 transition"
             >
-              Buat laporan baru
+              {t("laporanAnak.newReport")}
             </button>
           </div>
         </div>
@@ -74,11 +75,10 @@ export default function LaporanAnak() {
       <div className="max-w-3xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white">
-            📢 Laporan Kejadian di Sekolah - Medan
+            {t("laporanAnak.title")}
           </h1>
           <p className="text-white/70 mt-1">
-            Laporkan jika kamu melihat atau mengalami kejadian yang tidak aman
-            di sekolahmu
+            {t("laporanAnak.subtitle")}
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export default function LaporanAnak() {
             {/* Sekolah */}
             <div className="mb-5">
               <label className="block text-sm font-medium text-white mb-2">
-                🏫 Asal Sekolah <span className="text-red-400">*</span>
+                🏫 {t("childReport.school")} <span className="text-red-400">*</span>
               </label>
               <select
                 value={formData.school}
@@ -98,7 +98,7 @@ export default function LaporanAnak() {
                   ${errors.school ? "border-red-500" : "border-white/20"}`}
               >
                 <option value="" className="text-gray-800">
-                  Pilih Sekolah
+                  {t("laporanAnak.pilihanSekolah")}
                 </option>
                 {schools.map((school) => (
                   <option key={school} value={school} className="text-gray-800">
@@ -114,7 +114,7 @@ export default function LaporanAnak() {
             {/* Jenis Kejadian */}
             <div className="mb-5">
               <label className="block text-sm font-medium text-white mb-2">
-                📋 Jenis Kejadian <span className="text-red-400">*</span>
+                📋 {t("childReport.incidentType")} <span className="text-red-400">*</span>
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {reportTypes.map((type) => (
@@ -147,7 +147,7 @@ export default function LaporanAnak() {
             {/* Deskripsi */}
             <div className="mb-5">
               <label className="block text-sm font-medium text-white mb-2">
-                ✍️ Ceritakan Kejadiannya <span className="text-red-400">*</span>
+                ✍️ {t("childReport.description")} <span className="text-red-400">*</span>
               </label>
               <textarea
                 value={formData.description}
@@ -157,7 +157,7 @@ export default function LaporanAnak() {
                 rows={5}
                 className={`w-full px-4 py-2 bg-white/10 border rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500 resize-none
                   ${errors.description ? "border-red-500" : "border-white/20"}`}
-                placeholder="Ceritakan apa yang terjadi, kapan, di mana, dan siapa yang terlibat..."
+                placeholder={t("childReport.descriptionPlaceholder")}
               />
               {errors.description && (
                 <p className="text-red-400 text-xs mt-1">
@@ -169,15 +169,15 @@ export default function LaporanAnak() {
             {/* Upload Bukti */}
             <div className="mb-5">
               <label className="block text-sm font-medium text-white mb-2">
-                📎 Lampirkan Bukti (opsional)
+                📎 {t("childReport.evidence")}
               </label>
               <div className="border-2 border-dashed border-white/30 rounded-lg p-4 text-center hover:border-green-500 transition cursor-pointer">
                 <Upload className="w-8 h-8 text-white/50 mx-auto mb-2" />
                 <p className="text-sm text-white/50">
-                  Klik atau drag file ke sini
+                  {t("laporanAnak.uploadKlik")}
                 </p>
                 <p className="text-xs text-white/30">
-                  JPG, PNG, MP4 (max 10MB)
+                  {t("laporanAnak.uploadFormat")}
                 </p>
                 <input type="file" className="hidden" />
               </div>
@@ -195,7 +195,7 @@ export default function LaporanAnak() {
                   className="w-4 h-4 text-green-500 rounded focus:ring-green-500"
                 />
                 <span className="text-sm text-white/80">
-                  🕵️ Laporkan secara anonim (nama saya tidak akan muncul)
+                  🕵️ {t("childReport.anonymous")}
                 </span>
               </label>
             </div>
@@ -205,9 +205,7 @@ export default function LaporanAnak() {
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-yellow-400 mt-0.5" />
                 <p className="text-xs text-yellow-300">
-                  Jika kamu dalam bahaya segera, hubungi guru BK atau orang
-                  dewasa terdekat. Laporan ini akan diproses dalam maksimal 3x24
-                  jam oleh Dinas PPA Medan.
+                  {t("childReport.warning")}
                 </p>
               </div>
             </div>
@@ -217,14 +215,14 @@ export default function LaporanAnak() {
               className="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white py-3 rounded-lg font-semibold hover:shadow-xl transition flex items-center justify-center gap-2"
             >
               <Send size={18} />
-              Kirim Laporan ke Dinas PPA Medan
+              {t("laporanAnak.submitBtn")}
             </button>
           </form>
         </div>
 
         <div className="mt-4 text-center">
           <p className="text-xs text-white/50">
-            📞 Butuh bantuan segera? Hubungi Dinas PPA Medan:{" "}
+            {t("laporanAnak.helpText")}{" "}
             <span className="font-semibold">(061) 1234567</span>
           </p>
         </div>

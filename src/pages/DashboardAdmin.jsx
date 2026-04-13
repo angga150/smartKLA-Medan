@@ -30,15 +30,15 @@ export default function DashboardAdmin() {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-2xl font-bold text-white">
-              🏙️ Dashboard Smart KLA Medan
+              {t("dashboardAdmin.title")}
             </h1>
             <p className="text-white/70 mt-1">
-              Monitoring 21 Kecamatan di Kota Medan
+              {t("dashboardAdmin.subtitle")}
             </p>
           </div>
           <div className="bg-white/20 backdrop-blur-lg rounded-lg px-4 py-2">
             <span className="text-white font-semibold">
-              Skor KLA Medan: {medanStats.averageScore}
+              {t("dashboardAdmin.scoreKLA")}: {medanStats.averageScore}
             </span>
             <span className="text-white/60 text-sm ml-2">
               / {medanStats.targetScore}
@@ -50,32 +50,32 @@ export default function DashboardAdmin() {
       {/* Stats Cards - Data Medan */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
-          title="Total Kecamatan"
+          title={t("dashboardAdmin.totalKecamatan")}
           value={medanStats.totalDistricts}
-          subtitle="21 Kecamatan di Medan"
+          subtitle={t("dashboardAdmin.totalKecamatanSubtitle")}
           icon={Building2}
           color="primary"
         />
         <StatsCard
-          title="Total Kasus Aktif"
+          title={t("dashboardAdmin.totalKasusAktif")}
           value={medanStats.totalCases}
-          subtitle={`${medanStats.pendingCases} belum diproses`}
+          subtitle={`${medanStats.pendingCases} ${t("dashboardAdmin.belumDiproses")}`}
           icon={AlertCircle}
           color="red"
           trend="up"
-          trendValue="+12% dari bulan lalu"
+          trendValue={t("dashboardAdmin.trendValue")}
         />
         <StatsCard
-          title="Rata-rata Skor KLA"
+          title={t("dashboardAdmin.rataSkorKLA")}
           value={medanStats.averageScore}
-          subtitle={`Target ${medanStats.targetScore}`}
+          subtitle={`${t("dashboardAdmin.target")} ${medanStats.targetScore}`}
           icon={TrendingUp}
           color="blue"
         />
         <StatsCard
-          title="Kecamatan Darurat"
+          title={t("dashboardAdmin.kecamatanDarurat")}
           value={medanStats.emergencyDistricts}
-          subtitle="Perlu intervensi segera"
+          subtitle={t("dashboardAdmin.perluIntervensi")}
           icon={Users}
           color="yellow"
         />
@@ -95,32 +95,32 @@ export default function DashboardAdmin() {
         <div className="lg:col-span-2">
           <div className="card bg-white/10 backdrop-blur-lg border border-white/20">
             <h3 className="font-semibold text-white mb-4">
-              📋 Daftar Kecamatan di Kota Medan
+              {t("dashboardAdmin.daftarKecamatan")}
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/20">
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Kecamatan
+                      {t("dashboardAdmin.kecamatan")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Level
+                      {t("dashboardAdmin.level")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Skor
+                      {t("dashboardAdmin.skor")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Status
+                      {t("dashboardAdmin.status")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Kasus
+                      {t("dashboardAdmin.kasus")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Sekolah
+                      {t("dashboardAdmin.sekolah")}
                     </th>
                     <th className="text-left py-3 text-sm font-medium text-white/70">
-                      Aksi
+                      {t("dashboardAdmin.aksi")}
                     </th>
                   </tr>
                 </thead>
@@ -151,10 +151,10 @@ export default function DashboardAdmin() {
                           }`}
                         >
                           {district.status === "danger"
-                            ? "🔴 Darurat"
+                            ? t("dashboardAdmin.statusDarurat")
                             : district.status === "warning"
-                              ? "🟡 Perhatian"
-                              : "🟢 Baik"}
+                              ? t("dashboardAdmin.statusPerhatian")
+                              : t("dashboardAdmin.statusBaik")}
                         </span>
                       </td>
                       <td className="py-3 text-sm text-white/70">
@@ -165,7 +165,7 @@ export default function DashboardAdmin() {
                       </td>
                       <td className="py-3">
                         <button className="text-green-300 text-sm hover:text-white transition">
-                          Detail
+                          {t("dashboardAdmin.detail")}
                         </button>
                       </td>
                     </tr>

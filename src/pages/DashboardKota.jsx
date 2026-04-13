@@ -1,20 +1,20 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout/Layout";
 import StatsCard from "../components/Dashboard/StatsCard";
 import ChartTren from "../components/Dashboard/ChartTren";
 import AlertList from "../components/Dashboard/AlertList";
 import {
-  Building2,
   TrendingUp,
   AlertCircle,
-  Users,
-  School,
   Heart,
   Shield,
 } from "lucide-react";
 import { monthlyTrends, alerts } from "../data/mockData";
 
 export default function DashboardKota() {
+  const { t } = useTranslation();
+
   // Mock data untuk dashboard kota
   const kotaData = {
     name: "Kota Bandung",
@@ -28,11 +28,11 @@ export default function DashboardKota() {
   };
 
   const indikatorRingkasan = [
-    { name: "Hak Sipil & Kebebasan", value: 62, target: 80, color: "yellow" },
-    { name: "Lingkungan Keluarga", value: 58, target: 75, color: "red" },
-    { name: "Kesehatan & Gizi", value: 65, target: 85, color: "yellow" },
-    { name: "Pendidikan", value: 55, target: 80, color: "red" },
-    { name: "Perlindungan Khusus", value: 48, target: 75, color: "red" },
+    { name: t("indicators.klaster1"), value: 62, target: 80, color: "yellow" },
+    { name: t("indicators.klaster2"), value: 58, target: 75, color: "red" },
+    { name: t("indicators.klaster3"), value: 65, target: 85, color: "yellow" },
+    { name: t("indicators.klaster4"), value: 55, target: 80, color: "red" },
+    { name: t("indicators.klaster5"), value: 48, target: 75, color: "red" },
   ];
 
   const laporanTerbaru = [
@@ -69,7 +69,7 @@ export default function DashboardKota() {
               🏙️ {kotaData.name}
             </h1>
             <p className="text-gray-500 mt-1">
-              Dashboard Monitoring Kota Layak Anak
+              {t("dashboardKota.title")}
             </p>
           </div>
           <div
@@ -84,30 +84,30 @@ export default function DashboardKota() {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatsCard
-          title="Skor KLA"
+          title={t("dashboardKota.skorKLA")}
           value={kotaData.score}
-          subtitle={`Target ${kotaData.target}`}
+          subtitle={`${t("dashboardAdmin.target")} ${kotaData.target}`}
           icon={TrendingUp}
           color="primary"
         />
         <StatsCard
-          title="Total Laporan"
+          title={t("dashboardKota.totalLaporan")}
           value={kotaData.totalLaporan}
-          subtitle={`${kotaData.laporanBaru} baru`}
+          subtitle={`${kotaData.laporanBaru} ${t("dashboardKota.baru")}`}
           icon={AlertCircle}
           color="red"
         />
         <StatsCard
-          title="Indikator Baik"
+          title={t("dashboardKota.indikatorBaik")}
           value={kotaData.indikatorBaik}
-          subtitle="dari 24 indikator"
+          subtitle={t("dashboardKota.dari24")}
           icon={Heart}
           color="green"
         />
         <StatsCard
-          title="Indikator Darurat"
+          title={t("dashboardKota.indikatorDarurat")}
           value={kotaData.indikatorBuruk}
-          subtitle="perlu intervensi"
+          subtitle={t("dashboardKota.perluIntervensi")}
           icon={Shield}
           color="yellow"
         />
@@ -117,7 +117,7 @@ export default function DashboardKota() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div className="card">
           <h3 className="font-semibold text-gray-800 mb-4">
-            📊 Ringkasan Indikator KLA
+            {t("dashboardKota.ringkasanIndikator")}
           </h3>
           <div className="space-y-4">
             {indikatorRingkasan.map((ind, idx) => (
@@ -152,7 +152,7 @@ export default function DashboardKota() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="card">
           <h3 className="font-semibold text-gray-800 mb-4">
-            📋 Laporan Terbaru
+            {t("dashboardKota.laporanTerbaru")}
           </h3>
           <div className="space-y-3">
             {laporanTerbaru.map((laporan) => (
@@ -174,7 +174,9 @@ export default function DashboardKota() {
                         : "bg-yellow-100 text-yellow-600"
                     }`}
                   >
-                    {laporan.status === "high" ? "🚨 Darurat" : "🟠 Perhatian"}
+                    {laporan.status === "high"
+                      ? t("dashboardKota.statusDarurat")
+                      : t("dashboardKota.statusPerhatian")}
                   </span>
                   <span className="text-xs text-gray-400">{laporan.time}</span>
                 </div>
@@ -182,7 +184,7 @@ export default function DashboardKota() {
             ))}
           </div>
           <button className="mt-4 text-primary-600 text-sm hover:underline w-full text-center">
-            Lihat semua laporan →
+            {t("dashboardKota.lihatSemua")}
           </button>
         </div>
 
@@ -192,10 +194,10 @@ export default function DashboardKota() {
       {/* Action Buttons */}
       <div className="mt-6 grid grid-cols-2 gap-4">
         <button className="bg-primary-600 text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition">
-          📝 Input Data Capaian
+          {t("dashboardKota.inputData")}
         </button>
         <button className="border border-primary-600 text-primary-600 py-3 rounded-lg font-semibold hover:bg-primary-50 transition">
-          📊 Export Laporan
+          {t("dashboardKota.exportLaporan")}
         </button>
       </div>
     </Layout>

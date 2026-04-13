@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout/Layout";
 import {
   User,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 
 export default function Profile() {
+  const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     name: "Admin Smart KLA",
@@ -23,17 +25,16 @@ export default function Profile() {
 
   const handleSave = () => {
     setIsEditing(false);
-    // Simulasi save
-    alert("Profile berhasil disimpan!");
+    alert(t("profile.title") + " saved!");
   };
 
   return (
     <Layout userRole="admin">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-800">👤 Profile Saya</h1>
+          <h1 className="text-2xl font-bold text-gray-800">👤 {t("profile.title")}</h1>
           <p className="text-gray-500 mt-1">
-            Kelola informasi akun dan pengaturan
+            {t("profile.subtitle")}
           </p>
         </div>
 
@@ -41,7 +42,7 @@ export default function Profile() {
         <div className="card mb-6">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-lg font-semibold text-gray-800">
-              Informasi Akun
+              {t("profile.accountInfo")}
             </h2>
             <button
               onClick={() => (isEditing ? handleSave() : setIsEditing(true))}
@@ -52,7 +53,7 @@ export default function Profile() {
               }`}
             >
               {isEditing ? <Save size={16} /> : <Edit2 size={16} />}
-              {isEditing ? "Simpan" : "Edit Profile"}
+              {isEditing ? t("profile.save") : t("profile.edit")}
             </button>
           </div>
 
@@ -67,7 +68,7 @@ export default function Profile() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    <User size={14} className="inline mr-1" /> Nama Lengkap
+                    <User size={14} className="inline mr-1" /> {t("profile.fullName")}
                   </label>
                   {isEditing ? (
                     <input
@@ -84,7 +85,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    <Mail size={14} className="inline mr-1" /> Email
+                    <Mail size={14} className="inline mr-1" /> {t("profile.email")}
                   </label>
                   {isEditing ? (
                     <input
@@ -101,13 +102,13 @@ export default function Profile() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    <Shield size={14} className="inline mr-1" /> Role
+                    <Shield size={14} className="inline mr-1" /> {t("profile.role")}
                   </label>
                   <p className="text-gray-800 py-2">{formData.role}</p>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    <Building2 size={14} className="inline mr-1" /> Instansi
+                    <Building2 size={14} className="inline mr-1" /> {t("profile.institution")}
                   </label>
                   {isEditing ? (
                     <input
@@ -127,7 +128,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    📞 No. Telepon
+                    📞 {t("profile.phone")}
                   </label>
                   {isEditing ? (
                     <input
@@ -150,14 +151,14 @@ export default function Profile() {
         {/* Security Card */}
         <div className="card mb-6">
           <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-            <Lock size={18} /> Keamanan
+            <Lock size={18} /> {t("profile.security")}
           </h2>
           <div className="space-y-4">
             <div className="flex justify-between items-center py-2 border-b border-gray-100">
               <div>
-                <p className="font-medium text-gray-800">Ganti Password</p>
+                <p className="font-medium text-gray-800">{t("profile.changePassword")}</p>
                 <p className="text-xs text-gray-400">
-                  Perbarui password secara berkala
+                  {t("profile.changePasswordDesc")}
                 </p>
               </div>
               <button className="text-primary-600 text-sm hover:underline">
@@ -166,9 +167,9 @@ export default function Profile() {
             </div>
             <div className="flex justify-between items-center py-2">
               <div>
-                <p className="font-medium text-gray-800">2FA Authentication</p>
+                <p className="font-medium text-gray-800">{t("profile.twoFactor")}</p>
                 <p className="text-xs text-gray-400">
-                  Tingkatkan keamanan akun
+                  {t("profile.twoFactorDesc")}
                 </p>
               </div>
               <button className="text-primary-600 text-sm hover:underline">
@@ -181,12 +182,12 @@ export default function Profile() {
         {/* Notification Card */}
         <div className="card">
           <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-            <Bell size={18} /> Notifikasi
+            <Bell size={18} /> {t("profile.notifications")}
           </h2>
           <div className="space-y-3">
             <label className="flex items-center justify-between cursor-pointer">
               <span className="text-gray-700">
-                Email notifikasi untuk alert darurat
+                {t("profile.emailAlert")}
               </span>
               <input
                 type="checkbox"
@@ -196,7 +197,7 @@ export default function Profile() {
             </label>
             <label className="flex items-center justify-between cursor-pointer">
               <span className="text-gray-700">
-                Notifikasi dashboard untuk laporan baru
+                {t("profile.dashboardAlert")}
               </span>
               <input
                 type="checkbox"
@@ -206,7 +207,7 @@ export default function Profile() {
             </label>
             <label className="flex items-center justify-between cursor-pointer">
               <span className="text-gray-700">
-                Laporan bulanan ringkasan KLA
+                {t("profile.monthlyReport")}
               </span>
               <input type="checkbox" className="toggle toggle-primary" />
             </label>

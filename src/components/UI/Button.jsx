@@ -1,41 +1,50 @@
 import React from "react";
 
-export default function Button({
+const Button = ({
   children,
   variant = "primary",
   size = "md",
-  className = "",
+  icon,
   isLoading = false,
+  disabled = false,
+  onClick,
+  className = "",
   ...props
-}) {
+}) => {
   const variants = {
-    primary: "bg-primary-600 text-white hover:bg-primary-700",
-    secondary: "bg-gray-200 text-gray-800 hover:bg-gray-300",
-    outline: "border border-primary-600 text-primary-600 hover:bg-primary-50",
+    primary:
+      "bg-gradient-to-r from-green-600 to-teal-600 text-white hover:shadow-lg",
+    secondary:
+      "bg-white/10 border border-white/20 text-white hover:bg-white/20",
     danger: "bg-red-600 text-white hover:bg-red-700",
-    success: "bg-green-600 text-white hover:bg-green-700",
+    outline: "border-2 border-green-600 text-green-600 hover:bg-green-50",
+    ghost: "text-white/70 hover:text-white hover:bg-white/10",
   };
 
   const sizes = {
-    sm: "px-3 py-1.5 text-sm",
-    md: "px-4 py-2 text-base",
-    lg: "px-6 py-3 text-lg",
+    sm: "px-3 py-1.5 text-sm rounded-lg",
+    md: "px-4 py-2 rounded-lg",
+    lg: "px-6 py-3 rounded-xl text-lg",
   };
 
   return (
     <button
-      className={`rounded-lg font-medium transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`}
-      disabled={isLoading}
+      onClick={onClick}
+      disabled={disabled || isLoading}
+      className={`flex items-center justify-center gap-2 font-semibold transition-all duration-200 
+        ${variants[variant]} ${sizes[size]} 
+        ${disabled ? "opacity-50 cursor-not-allowed" : "hover:scale-105"} 
+        ${className}`}
       {...props}
     >
       {isLoading ? (
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-          <span>Loading...</span>
-        </div>
+        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
       ) : (
-        children
+        icon && <span>{icon}</span>
       )}
+      {children}
     </button>
   );
-}
+};
+
+export default Button;

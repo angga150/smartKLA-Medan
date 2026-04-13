@@ -74,31 +74,31 @@ export default function LandingPage() {
               onClick={() => scrollToSection("home")}
               className="text-gray-600 hover:text-green-600 transition"
             >
-              Beranda
+              {t("landing.navHome")}
             </button>
             <button
               onClick={() => scrollToSection("problems")}
               className="text-gray-600 hover:text-green-600 transition"
             >
-              Masalah Medan
+              {t("landing.navProblems")}
             </button>
             <button
               onClick={() => scrollToSection("features")}
               className="text-gray-600 hover:text-green-600 transition"
             >
-              Fitur
+              {t("landing.navFeatures")}
             </button>
             <button
               onClick={() => scrollToSection("how-it-works")}
               className="text-gray-600 hover:text-green-600 transition"
             >
-              Cara Kerja
+              {t("landing.navHowItWorks")}
             </button>
             <button
               onClick={() => scrollToSection("impact")}
               className="text-gray-600 hover:text-green-600 transition"
             >
-              Dampak
+              {t("landing.navImpact")}
             </button>
           </div>
 
@@ -159,31 +159,31 @@ export default function LandingPage() {
                 onClick={() => scrollToSection("home")}
                 className="text-gray-600 hover:text-green-600 py-2 text-left"
               >
-                Beranda
+                {t("landing.navHome")}
               </button>
               <button
                 onClick={() => scrollToSection("problems")}
                 className="text-gray-600 hover:text-green-600 py-2 text-left"
               >
-                Masalah Medan
+                {t("landing.navProblems")}
               </button>
               <button
                 onClick={() => scrollToSection("features")}
                 className="text-gray-600 hover:text-green-600 py-2 text-left"
               >
-                Fitur
+                {t("landing.navFeatures")}
               </button>
               <button
                 onClick={() => scrollToSection("how-it-works")}
                 className="text-gray-600 hover:text-green-600 py-2 text-left"
               >
-                Cara Kerja
+                {t("landing.navHowItWorks")}
               </button>
               <button
                 onClick={() => scrollToSection("impact")}
                 className="text-gray-600 hover:text-green-600 py-2 text-left"
               >
-                Dampak
+                {t("landing.navImpact")}
               </button>
             </div>
           </div>
@@ -217,10 +217,7 @@ export default function LandingPage() {
                 dengan Teknologi AI
               </h1>
               <p className="text-gray-500 text-lg mb-8 leading-relaxed">
-                Smart KLA Medan adalah sistem monitoring berbasis AI yang
-                membantu Pemerintah Kota Medan memantau indikator Kota Layak
-                Anak secara real-time dan memberikan saluran pelaporan langsung
-                untuk anak-anak Medan.
+                {t("landing.heroDesc")}
               </p>
               <div className="flex flex-wrap gap-4">
                 <button
@@ -307,15 +304,14 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Masalah Anak di
+              {t("landing.problemsTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Kota Medan
+                {t("landing.problemsTitle2")}
               </span>
             </h2>
             <p className="text-gray-500">
-              Berdasarkan data Dinas Pemberdayaan Perempuan dan Perlindungan
-              Anak Kota Medan
+              {t("landing.problemsSubtitle")}
             </p>
           </div>
 
@@ -323,39 +319,37 @@ export default function LandingPage() {
             <div className="bg-red-50 rounded-2xl p-6 border-l-4 border-red-500">
               <div className="text-4xl mb-3">📊</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                127 Kasus Kekerasan Anak
+                {t("landing.problem1Title")}
               </h3>
               <p className="text-gray-600">
-                Sepanjang tahun 2024, tercatat 127 kasus kekerasan terhadap anak
-                di Kota Medan
+                {t("landing.problem1Desc")}
               </p>
               <p className="text-sm text-red-500 mt-3 font-semibold">
-                ↑ Naik 15% dari tahun lalu
+                {t("landing.problem1Trend")}
               </p>
             </div>
             <div className="bg-yellow-50 rounded-2xl p-6 border-l-4 border-yellow-500">
               <div className="text-4xl mb-3">🏫</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                45 Kasus Bullying
+                {t("landing.problem2Title")}
               </h3>
               <p className="text-gray-600">
-                Bullying di sekolah menjadi perhatian serius dengan 45 laporan
-                sepanjang tahun
+                {t("landing.problem2Desc")}
               </p>
               <p className="text-sm text-yellow-500 mt-3 font-semibold">
-                Tersebar di 15 kecamatan
+                {t("landing.problem2Trend")}
               </p>
             </div>
             <div className="bg-blue-50 rounded-2xl p-6 border-l-4 border-blue-500">
               <div className="text-4xl mb-3">👶</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                Stunting 25.6%
+                {t("landing.problem3Title")}
               </h3>
               <p className="text-gray-600">
-                Prevalensi stunting di Medan masih di atas rata-rata nasional
+                {t("landing.problem3Desc")}
               </p>
               <p className="text-sm text-blue-500 mt-3 font-semibold">
-                Target nasional 14%
+                {t("landing.problem3Trend")}
               </p>
             </div>
           </div>
@@ -364,7 +358,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-3 mb-4">
               <MapPin className="w-5 h-5 text-green-600" />
               <h3 className="font-semibold text-gray-800">
-                Kecamatan Rawan di Medan
+                {t("landing.rawan")}
               </h3>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -395,15 +389,14 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Fitur Unggulan
+              {t("landing.featuresTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Smart KLA Medan
+                {t("landing.featuresTitle2")}
               </span>
             </h2>
             <p className="text-gray-500">
-              Solusi lengkap untuk monitoring dan perlindungan anak di Kota
-              Medan
+              {t("landing.featuresSubtitle")}
             </p>
           </div>
 
@@ -411,38 +404,38 @@ export default function LandingPage() {
             {[
               {
                 icon: <BarChart3 className="w-8 h-8" />,
-                title: "Dashboard Real-time Medan",
-                desc: "Pemantauan indikator KLA Kota Medan secara langsung dengan data per kecamatan",
+                title: t("landing.feature1Title"),
+                desc: t("landing.feature1Desc"),
                 color: "green",
               },
               {
                 icon: <Bell className="w-8 h-8" />,
-                title: "Alert Darurat",
-                desc: "Notifikasi otomatis ke Dinas PPA Medan untuk kasus prioritas tinggi",
+                title: t("landing.feature2Title"),
+                desc: t("landing.feature2Desc"),
                 color: "teal",
               },
               {
                 icon: <MapPin className="w-8 h-8" />,
-                title: "Peta Sebaran Kasus Medan",
-                desc: "Visualisasi geografis sebaran kasus per kecamatan di Kota Medan",
+                title: t("landing.feature3Title"),
+                desc: t("landing.feature3Desc"),
                 color: "blue",
               },
               {
                 icon: <Users className="w-8 h-8" />,
-                title: "Pelaporan Anak Medan",
-                desc: "Saluran aman untuk anak-anak Medan melaporkan bullying dan kekerasan",
+                title: t("landing.feature4Title"),
+                desc: t("landing.feature4Desc"),
                 color: "green",
               },
               {
                 icon: <School className="w-8 h-8" />,
-                title: "Monitoring Sekolah",
-                desc: "Pantau kondisi 500+ sekolah di Medan secara real-time",
+                title: t("landing.feature5Title"),
+                desc: t("landing.feature5Desc"),
                 color: "orange",
               },
               {
                 icon: <Shield className="w-8 h-8" />,
-                title: "Integrasi Dinas PPA",
-                desc: "Terhubung langsung dengan Dinas Pemberdayaan Perempuan dan Perlindungan Anak Medan",
+                title: t("landing.feature6Title"),
+                desc: t("landing.feature6Desc"),
                 color: "purple",
               },
             ].map((feature, idx) => (
@@ -470,16 +463,15 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Bagaimana
+              {t("landing.howTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Smart KLA Medan
+                {t("landing.howTitle2")}
               </span>{" "}
-              Bekerja?
+              {t("landing.howTitle3")}
             </h2>
             <p className="text-gray-500">
-              Proses end-to-end dari pelaporan hingga tindak lanjut di Kota
-              Medan
+              {t("landing.howSubtitle")}
             </p>
           </div>
 
@@ -487,29 +479,29 @@ export default function LandingPage() {
             {[
               {
                 step: "01",
-                title: "Laporan Masuk",
-                desc: "Anak Medan melaporkan kejadian melalui platform",
+                title: t("landing.step1Title"),
+                desc: t("landing.step1Desc"),
                 icon: "📝",
                 color: "green",
               },
               {
                 step: "02",
-                title: "AI Klasifikasi",
-                desc: "AI menentukan prioritas dan kategori kasus",
+                title: t("landing.step2Title"),
+                desc: t("landing.step2Desc"),
                 icon: "🤖",
                 color: "teal",
               },
               {
                 step: "03",
-                title: "Alert Dinas PPA",
-                desc: "Peringatan dikirim ke Dinas PPA Medan",
+                title: t("landing.step3Title"),
+                desc: t("landing.step3Desc"),
                 icon: "🔔",
                 color: "orange",
               },
               {
                 step: "04",
-                title: "Tindak Lanjut",
-                desc: "Pemerintah Kota Medan merespon dan menindaklanjuti",
+                title: t("landing.step4Title"),
+                desc: t("landing.step4Desc"),
                 icon: "✅",
                 color: "green",
               },
@@ -534,23 +526,23 @@ export default function LandingPage() {
           {/* Alur Data Medan */}
           <div className="mt-12 bg-gray-50 rounded-2xl p-6">
             <h3 className="font-semibold text-gray-800 mb-4 text-center">
-              Alur Data Smart KLA Medan
+              {t("landing.flowTitle")}
             </h3>
             <div className="flex flex-wrap justify-center items-center gap-4">
               <div className="bg-white px-4 py-2 rounded-lg shadow-sm text-sm">
-                🏫 Sekolah
+                {t("landing.flowStep1")}
               </div>
               <ArrowRight size={16} className="text-gray-400" />
               <div className="bg-white px-4 py-2 rounded-lg shadow-sm text-sm">
-                🤖 AI Smart KLA
+                {t("landing.flowStep2")}
               </div>
               <ArrowRight size={16} className="text-gray-400" />
               <div className="bg-white px-4 py-2 rounded-lg shadow-sm text-sm">
-                🏛️ Dinas PPA Medan
+                {t("landing.flowStep3")}
               </div>
               <ArrowRight size={16} className="text-gray-400" />
               <div className="bg-white px-4 py-2 rounded-lg shadow-sm text-sm">
-                ✅ Tindak Lanjut
+                {t("landing.flowStep4")}
               </div>
             </div>
           </div>
@@ -565,34 +557,33 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center text-white mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Dampak Smart KLA untuk Medan
+              {t("landing.impactTitle")}
             </h2>
             <p className="text-white/80">
-              Target yang ingin dicapai dengan implementasi Smart KLA di Kota
-              Medan
+              {t("landing.impactSubtitle")}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-center">
               <div className="text-4xl mb-3">🎯</div>
-              <p className="text-3xl font-bold">-50%</p>
+              <p className="text-3xl font-bold">{t("landing.impact1Num")}</p>
               <p className="text-white/80 mt-2">
-                Penurunan kasus kekerasan anak dalam 1 tahun
+                {t("landing.impact1Desc")}
               </p>
             </div>
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-center">
               <div className="text-4xl mb-3">🏆</div>
-              <p className="text-3xl font-bold">Nindya</p>
+              <p className="text-3xl font-bold">{t("landing.impact2Num")}</p>
               <p className="text-white/80 mt-2">
-                Target KLA Medan naik ke level Nindya 2025
+                {t("landing.impact2Desc")}
               </p>
             </div>
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-center">
               <div className="text-4xl mb-3">⚡</div>
-              <p className="text-3xl font-bold">3x24 Jam</p>
+              <p className="text-3xl font-bold">{t("landing.impact3Num")}</p>
               <p className="text-white/80 mt-2">
-                Respon cepat untuk kasus prioritas tinggi
+                {t("landing.impact3Desc")}
               </p>
             </div>
           </div>
@@ -601,15 +592,12 @@ export default function LandingPage() {
             <div className="flex items-center gap-3 mb-4">
               <Award className="w-5 h-5 text-white" />
               <h3 className="font-semibold text-white">
-                Komitmen Pemerintah Kota Medan
+                {t("landing.commitmentTitle")}
               </h3>
             </div>
             <p className="text-white/80 text-sm leading-relaxed">
-              "Smart KLA Medan adalah wujud komitmen kami untuk mewujudkan Kota
-              Medan sebagai Kota Layak Anak. Dengan teknologi AI, kami dapat
-              memantau dan merespon kasus kekerasan anak dengan lebih cepat dan
-              tepat."
-              <br />— <strong>Wali Kota Medan</strong>
+              {t("landing.commitmentQuote")}
+              <br />— <strong>{t("landing.commitmentBy").replace("— ", "")}</strong>
             </p>
           </div>
         </div>
@@ -620,40 +608,40 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Statistik
+              {t("landing.statsTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Smart KLA Medan
+                {t("landing.statsTitle2")}
               </span>
             </h2>
             <p className="text-gray-500">
-              Data real-time monitoring Kota Layak Anak Medan
+              {t("landing.statsSubtitle")}
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               {
                 number: "21",
-                label: "Kecamatan",
+                label: t("landing.stat1Label"),
                 icon: <Globe className="w-8 h-8 mx-auto mb-2 text-green-600" />,
               },
               {
                 number: "500+",
-                label: "Sekolah",
+                label: t("landing.stat2Label"),
                 icon: (
                   <School className="w-8 h-8 mx-auto mb-2 text-green-600" />
                 ),
               },
               {
                 number: "127",
-                label: "Kasus Ditangani",
+                label: t("landing.stat3Label"),
                 icon: (
                   <FileText className="w-8 h-8 mx-auto mb-2 text-green-600" />
                 ),
               },
               {
                 number: "85%",
-                label: "Respon Cepat",
+                label: t("landing.stat4Label"),
                 icon: <Zap className="w-8 h-8 mx-auto mb-2 text-green-600" />,
               },
             ].map((stat, idx) => (
@@ -677,39 +665,36 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Apa Kata
+              {t("landing.testiTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Warga Medan?
+                {t("landing.testiTitle2")}
               </span>
             </h2>
             <p className="text-gray-500">
-              Testimoni dari pengguna Smart KLA Medan
+              {t("landing.testiSubtitle")}
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                name: "Dra. Hj. Siti Murni, M.Si",
-                role: "Kepala Dinas PPA Medan",
-                content:
-                  "Smart KLA membantu kami memantau kasus kekerasan anak di 21 kecamatan secara real-time. Respon kami jadi lebih cepat dan terukur!",
+                name: t("landing.testi1Name"),
+                role: t("landing.testi1Role"),
+                content: t("landing.testi1Content"),
                 avatar: "👩‍💼",
                 rating: 5,
               },
               {
-                name: "Budi Santoso, S.Pd",
-                role: "Kepala SD Negeri 060925 Medan",
-                content:
-                  "Sistem pelaporan anak sangat membantu. Siswa jadi lebih berani melaporkan bullying yang terjadi di sekolah.",
+                name: t("landing.testi2Name"),
+                role: t("landing.testi2Role"),
+                content: t("landing.testi2Content"),
                 avatar: "👨‍🏫",
                 rating: 5,
               },
               {
-                name: "Anisa (12 tahun)",
-                role: "Siswi SD Medan",
-                content:
-                  "Aku bisa lapor kalau ada teman yang dibully tanpa takut namaku diketahui. Aku merasa lebih aman di sekolah.",
+                name: t("landing.testi3Name"),
+                role: t("landing.testi3Role"),
+                content: t("landing.testi3Content"),
                 avatar: "👧",
                 rating: 5,
               },
@@ -744,26 +729,24 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Siap Wujudkan
+              {t("landing.ctaTitle1")}
               <span className="bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                 {" "}
-                Medan Kota Layak Anak?
+                {t("landing.ctaTitle2")}
               </span>
             </h2>
             <p className="text-gray-500 mb-8">
-              Mari bersama-sama kita lindungi anak-anak Medan. Dukung program
-              Smart KLA Medan untuk menciptakan lingkungan yang aman dan ramah
-              anak di seluruh kecamatan.
+              {t("landing.ctaDesc")}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <button
                 onClick={() => navigate("/login")}
                 className="bg-gradient-to-r from-green-600 to-teal-600 text-white px-10 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition transform hover:scale-105 inline-flex items-center gap-2"
               >
-                Mulai Sekarang <ArrowRight size={20} />
+                {t("landing.ctaBtn1")} <ArrowRight size={20} />
               </button>
               <button className="border-2 border-green-600 text-green-600 px-10 py-4 rounded-xl font-semibold text-lg hover:bg-green-50 transition">
-                Hubungi Dinas PPA Medan
+                {t("landing.ctaBtn2")}
               </button>
             </div>
           </div>
@@ -780,12 +763,11 @@ export default function LandingPage() {
                 <span className="font-bold text-xl">Smart KLA Medan</span>
               </div>
               <p className="text-gray-400 text-sm">
-                Sistem monitoring Kota Layak Anak berbasis AI untuk Kota Medan,
-                Sumatera Utara.
+                {t("landing.footerDesc")}
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Kontak Dinas PPA Medan</h4>
+              <h4 className="font-semibold mb-4">{t("landing.footerContact")}</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>📞 (061) 1234567</li>
                 <li>✉️ ppa@medan.go.id</li>
@@ -793,14 +775,14 @@ export default function LandingPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Tautan Cepat</h4>
+              <h4 className="font-semibold mb-4">{t("landing.footerLinks")}</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <button
                     onClick={() => scrollToSection("home")}
                     className="hover:text-white transition"
                   >
-                    Beranda
+                    {t("landing.navHome")}
                   </button>
                 </li>
                 <li>
@@ -808,7 +790,7 @@ export default function LandingPage() {
                     onClick={() => scrollToSection("features")}
                     className="hover:text-white transition"
                   >
-                    Fitur
+                    {t("landing.navFeatures")}
                   </button>
                 </li>
                 <li>
@@ -816,7 +798,7 @@ export default function LandingPage() {
                     onClick={() => scrollToSection("impact")}
                     className="hover:text-white transition"
                   >
-                    Dampak
+                    {t("landing.navImpact")}
                   </button>
                 </li>
               </ul>
@@ -832,11 +814,11 @@ export default function LandingPage() {
           </div>
           <div className="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
             <p>
-              &copy; 2024 Smart KLA Medan - Dinas Pemberdayaan Perempuan dan
+              © 2024 Smart KLA Medan - Dinas Pemberdayaan Perempuan dan
               Perlindungan Anak Kota Medan
             </p>
             <p className="text-xs mt-1">
-              Wujudkan Medan sebagai Kota Layak Anak
+              {t("landing.heroTitle2")}
             </p>
           </div>
         </div>

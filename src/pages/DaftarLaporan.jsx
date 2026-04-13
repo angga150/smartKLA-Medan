@@ -1,16 +1,17 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout/Layout";
 import {
   Search,
   Eye,
   CheckCircle,
   Clock,
-  AlertTriangle,
   MapPin,
 } from "lucide-react";
 import { reports } from "../data/mockData";
 
 export default function DaftarLaporan() {
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterPriority, setFilterPriority] = useState("all");
   const [filterDistrict, setFilterDistrict] = useState("all");
@@ -34,19 +35,19 @@ export default function DaftarLaporan() {
       case "high":
         return (
           <span className="px-2 py-1 text-xs rounded-full bg-red-500/30 text-red-200">
-            🚨 Prioritas Tinggi
+            {t("daftarLaporan.badgeHigh")}
           </span>
         );
       case "medium":
         return (
           <span className="px-2 py-1 text-xs rounded-full bg-yellow-500/30 text-yellow-200">
-            🟠 Prioritas Sedang
+            {t("daftarLaporan.badgeMedium")}
           </span>
         );
       default:
         return (
           <span className="px-2 py-1 text-xs rounded-full bg-green-500/30 text-green-200">
-            🟢 Prioritas Rendah
+            {t("daftarLaporan.badgeLow")}
           </span>
         );
     }
@@ -57,19 +58,19 @@ export default function DaftarLaporan() {
       case "pending":
         return (
           <span className="flex items-center gap-1 text-yellow-400">
-            <Clock size={12} /> Pending
+            <Clock size={12} /> {t("daftarLaporan.pending")}
           </span>
         );
       case "processed":
         return (
           <span className="flex items-center gap-1 text-blue-400">
-            <Eye size={12} /> Diproses
+            <Eye size={12} /> {t("daftarLaporan.diproses")}
           </span>
         );
       default:
         return (
           <span className="flex items-center gap-1 text-green-400">
-            <CheckCircle size={12} /> Selesai
+            <CheckCircle size={12} /> {t("daftarLaporan.selesai")}
           </span>
         );
     }
@@ -89,10 +90,10 @@ export default function DaftarLaporan() {
     <Layout userRole="admin">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-white">
-          📋 Daftar Laporan Anak - Kota Medan
+          {t("daftarLaporan.title")}
         </h1>
         <p className="text-white/70 mt-1">
-          Kelola dan tindak lanjuti laporan dari seluruh kecamatan di Medan
+          {t("daftarLaporan.subtitle")}
         </p>
       </div>
 
@@ -105,7 +106,7 @@ export default function DaftarLaporan() {
           />
           <input
             type="text"
-            placeholder="Cari berdasarkan sekolah atau deskripsi..."
+            placeholder={t("daftarLaporan.searchPlaceholder")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500"
@@ -117,16 +118,16 @@ export default function DaftarLaporan() {
           className="px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none"
         >
           <option value="all" className="text-gray-800">
-            Semua Prioritas
+            {t("daftarLaporan.semuaPrioritas")}
           </option>
           <option value="high" className="text-gray-800">
-            Prioritas Tinggi
+            {t("daftarLaporan.prioritasTinggi")}
           </option>
           <option value="medium" className="text-gray-800">
-            Prioritas Sedang
+            {t("daftarLaporan.prioritasSedang")}
           </option>
           <option value="low" className="text-gray-800">
-            Prioritas Rendah
+            {t("daftarLaporan.prioritasRendah")}
           </option>
         </select>
         <select
@@ -135,7 +136,7 @@ export default function DaftarLaporan() {
           className="px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none"
         >
           <option value="all" className="text-gray-800">
-            Semua Kecamatan
+            {t("daftarLaporan.semuaKecamatan")}
           </option>
           {districts.map((district) => (
             <option key={district} value={district} className="text-gray-800">
@@ -152,28 +153,28 @@ export default function DaftarLaporan() {
             <thead>
               <tr className="border-b border-white/20">
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Sekolah
+                  {t("daftarLaporan.sekolah")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Kecamatan
+                  {t("daftarLaporan.kecamatan")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Jenis
+                  {t("daftarLaporan.jenis")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Deskripsi
+                  {t("daftarLaporan.deskripsi")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Prioritas
+                  {t("daftarLaporan.prioritas")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Status
+                  {t("daftarLaporan.status")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Waktu
+                  {t("daftarLaporan.waktu")}
                 </th>
                 <th className="text-left py-3 text-sm font-medium text-white/70">
-                  Aksi
+                  {t("daftarLaporan.aksi")}
                 </th>
               </tr>
             </thead>
@@ -204,7 +205,7 @@ export default function DaftarLaporan() {
                   </td>
                   <td className="py-3">
                     <button className="text-green-300 text-sm hover:text-white transition">
-                      Detail
+                      {t("daftarLaporan.detail")}
                     </button>
                   </td>
                 </tr>

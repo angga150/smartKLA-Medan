@@ -1,0 +1,40 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="60" fill="#0F172A"/>
+
+  <!-- Shield -->
+  <path d="M256 80 L400 140 L400 280 C400 360 320 420 256 450 C192 420 112 360 112 280 L112 140 Z"
+        fill="url(#gradBlue)"/>
+
+  <!-- Circuit lines -->
+  <circle cx="220" cy="220" r="4" fill="#93C5FD"/>
+  <circle cx="300" cy="250" r="4" fill="#93C5FD"/>
+  <line x1="220" y1="220" x2="260" y2="260" stroke="#93C5FD" stroke-width="2"/>
+  <line x1="300" y1="250" x2="260" y2="260" stroke="#93C5FD" stroke-width="2"/>
+
+  <!-- Kids Icon -->
+  <circle cx="230" cy="260" r="12" fill="#F97316"/>
+  <path d="M230 270 L210 310 L250 310 Z" fill="#F97316"/>
+
+  <circle cx="280" cy="280" r="12" fill="#22C55E"/>
+  <path d="M280 290 L260 330 L300 330 Z" fill="#22C55E"/>
+
+  <!-- Star -->
+  <polygon points="256,180 262,195 278,195 265,205 270,220 256,210 242,220 247,205 234,195 250,195"
+           fill="#FACC15"/>
+
+  <!-- Text -->
+  <text x="256" y="490" text-anchor="middle" font-size="28" fill="#E5E7EB" font-family="Arial">
+    SMART KLA MEDAN
+  </text>
+
+  <!-- Gradient -->
+  <defs>
+    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+
+</svg>

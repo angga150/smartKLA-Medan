@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout/Layout";
-import { ChevronDown, ChevronUp, Target } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { indicators } from "../data/mockData";
 
 export default function IndikatorKLA() {
+  const { t } = useTranslation();
   const [expandedKlaster, setExpandedKlaster] = useState(1);
 
   const klasterList = [
@@ -59,10 +61,10 @@ export default function IndikatorKLA() {
     <Layout userRole="admin">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-white">
-          📊 Indikator KLA - Kota Medan
+          {t("indikatorKLA.title")}
         </h1>
         <p className="text-white/70 mt-1">
-          5 Klaster penilaian KLA dengan target dan capaian real-time
+          {t("indikatorKLA.subtitle")}
         </p>
       </div>
 
@@ -70,13 +72,13 @@ export default function IndikatorKLA() {
       <div className="card bg-gradient-to-r from-green-600 to-teal-600 mb-6">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div>
-            <p className="text-sm text-white/80 mb-1">Skor KLA Kota Medan</p>
+            <p className="text-sm text-white/80 mb-1">{t("indikatorKLA.skorKLA")}</p>
             <p className="text-3xl font-bold text-white">{avgScore}</p>
-            <p className="text-xs text-white/60">Target 2025: 85</p>
+            <p className="text-xs text-white/60">{t("indikatorKLA.target2025")}</p>
           </div>
           <div className="flex-1 max-w-md w-full mt-4 md:mt-0">
             <div className="flex justify-between text-sm mb-1 text-white">
-              <span>Progress menuju target</span>
+              <span>{t("indikatorKLA.progressLabel")}</span>
               <span>{avgScore} / 85</span>
             </div>
             <div className="w-full bg-white/20 rounded-full h-3">
@@ -129,7 +131,7 @@ export default function IndikatorKLA() {
                   <div className="text-left">
                     <h3 className="font-semibold text-white">{klaster.name}</h3>
                     <p className="text-xs text-white/50">
-                      Target: {klaster.target}
+                      {t("indikatorKLA.target")} {klaster.target}
                     </p>
                   </div>
                 </div>
@@ -140,7 +142,7 @@ export default function IndikatorKLA() {
                     >
                       {avgScoreKlaster}
                     </p>
-                    <p className="text-xs text-white/50">Rata-rata</p>
+                    <p className="text-xs text-white/50">{t("indikatorKLA.rataRata")}</p>
                   </div>
                   {isExpanded ? (
                     <ChevronUp size={20} className="text-white" />
